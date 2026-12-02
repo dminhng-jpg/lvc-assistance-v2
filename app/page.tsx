@@ -3,6 +3,32 @@
 import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 
+// Khung năng lực cốt lõi bám sát CT GDPT 2018 & Khung năng lực số cho học sinh THPT
+type CompetencyKey = 'SELF_PLAN' | 'DIGITAL_INFO' | 'SELF_EVAL' | 'DIGITAL_SOLVE';
+
+const COMPETENCY_META: Record<CompetencyKey, { label: string; standard: string; color: string }> = {
+  SELF_PLAN: {
+    label: 'Tự chủ & Lập kế hoạch',
+    standard: 'CT GDPT 2018',
+    color: 'bg-blue-600'
+  },
+  DIGITAL_INFO: {
+    label: 'Khai thác & Quản lý thông tin số',
+    standard: 'Khung năng lực số',
+    color: 'bg-indigo-600'
+  },
+  SELF_EVAL: {
+    label: 'Tự giám sát & Điều chỉnh',
+    standard: 'CT GDPT 2018',
+    color: 'bg-emerald-600'
+  },
+  DIGITAL_SOLVE: {
+    label: 'Giải quyết vấn đề số',
+    standard: 'Khung năng lực số',
+    color: 'bg-sky-600'
+  }
+};
+
 // Hàm tự động xác định Rank dựa trên XP hiện tại
 const getRankTier = (currentXP: number) => {
   if (currentXP >= 3000) return { tier: "Kim Cương III", nextXP: 3500 };
@@ -19,6 +45,13 @@ const classMockData = {
     streakDays: 12,
     totalClassStudents: 35
   },
+  // Điểm thành thạo ban đầu theo 4 trụ cột năng lực (thang 100)
+  initialCompetencies: {
+    SELF_PLAN: 78,
+    DIGITAL_INFO: 85,
+    SELF_EVAL: 64,
+    DIGITAL_SOLVE: 90
+  } as Record<CompetencyKey, number>,
   grades: [
     { 
       subject: "Tin Học", average: 9.7, status: "Xuất sắc", weakness: null, 
@@ -42,8 +75,16 @@ const classMockData = {
     }
   ],
   roadmap: [
-    { id: 1, subject: "Vật Lý", title: "Ôn tập kiến thức Lực Từ", desc: "Luyện 2 đề trắc nghiệm Từ Trường và Lực Từ.", xp: 300, isCompleted: false },
-    { id: 2, subject: "Hóa Học", title: "Củng cố Lý thuyết Lipid", desc: "Tóm tắt sơ đồ tư duy tổng quát kiến thức.", xp: 300, isCompleted: false }
+    { 
+      id: 1, subject: "Vật Lý", title: "Ôn tập kiến thức Lực Từ", 
+      desc: "Luyện 2 đề trắc nghiệm Từ Trường và Lực Từ.", xp: 300, 
+      competency: 'SELF_EVAL' as CompetencyKey, isCompleted: false 
+    },
+    { 
+      id: 2, subject: "Hóa Học", title: "Củng cố Lý thuyết Lipid", 
+      desc: "Tóm tắt sơ đồ tư duy tổng quát kiến thức.", xp: 300, 
+      competency: 'DIGITAL_INFO' as CompetencyKey, isCompleted: false 
+    }
   ],
   classLeaderboard: [
     { name: "Minh Vũ Bá Khi Nhất LVC", xp: 2570, tier: "Kim Cương I", isUser: false },
@@ -52,9 +93,9 @@ const classMockData = {
     { name: "Trần Gia Hân", xp: 1600, tier: "Vàng I", isUser: false }
   ],
   quests: [
-    { id: 'Q1', title: "Nộp bài tập C++ đúng hạn", xp: 30, status: 'COMPLETED' },
-    { id: 'Q2', title: "Phát biểu 2 lần trong giờ Vật Lý", xp: 50, status: 'AVAILABLE' },
-    { id: 'Q3', title: "Hỗ trợ trực nhật lớp tuần này", xp: 40, status: 'AVAILABLE' }
+    { id: 'Q1', title: "Nộp bài tập C++ đúng hạn", xp: 30, competency: 'DIGITAL_SOLVE' as CompetencyKey, status: 'COMPLETED' },
+    { id: 'Q2', title: "Phát biểu 2 lần trong giờ Vật Lý", xp: 50, competency: 'SELF_EVAL' as CompetencyKey, status: 'AVAILABLE' },
+    { id: 'Q3', title: "Hỗ trợ trực nhật lớp tuần này", xp: 40, competency: 'SELF_PLAN' as CompetencyKey, status: 'AVAILABLE' }
   ],
   badges: [
     { id: 1, title: "Chăm Chỉ", desc: "Streak trên 10 ngày", unlocked: true },
@@ -65,11 +106,15 @@ const classMockData = {
 
 export default function ClassDashboard() {
   const [xp, setXp] = useState(classMockData.userProfile.currentXP);
+  const [competencyScores, setCompetencyScores] = useState<Record<CompetencyKey, number>>(
+    classMockData.initialCompetencies
+  );
   const [roadmap, setRoadmap] = useState(classMockData.roadmap);
   const [quests, setQuests] = useState(classMockData.quests);
   const [selectedSubject, setSelectedSubject] = useState<string>('Tất cả');
   const [newQuestTitle, setNewQuestTitle] = useState('');
   const [newQuestXP, setNewQuestXP] = useState(30);
+  const [newQuestCompetency, setNewQuestCompetency] = useState<CompetencyKey>('SELF_PLAN');
   const [showNotification, setShowNotification] = useState<string | null>(null);
 
   // State điều khiển Gia sư AI Modal
@@ -126,19 +171,28 @@ export default function ClassDashboard() {
     setTimeout(() => setShowNotification(null), 3500);
   };
 
-  const handleAddXP = (earnedXP: number, reason: string) => {
+  const handleAddXP = (earnedXP: number, reason: string, competencyKey?: CompetencyKey) => {
     setXp(prev => prev + earnedXP);
-    notify(`🎉 ${reason}! +${earnedXP} XP`);
+    if (competencyKey) {
+      const boost = Math.max(2, Math.round(earnedXP / 15));
+      setCompetencyScores(prev => ({
+        ...prev,
+        [competencyKey]: Math.min(100, prev[competencyKey] + boost)
+      }));
+      notify(`🎉 ${reason}! +${earnedXP} XP (+${boost}% ${COMPETENCY_META[competencyKey].label})`);
+    } else {
+      notify(`🎉 ${reason}! +${earnedXP} XP`);
+    }
   };
 
-  const handleCompleteRoadmap = (id: number, rewardXP: number) => {
+  const handleCompleteRoadmap = (id: number, rewardXP: number, competency: CompetencyKey) => {
     setRoadmap(roadmap.map(item => item.id === id ? { ...item, isCompleted: true } : item));
-    handleAddXP(rewardXP, "Hoàn thành bài tập Lộ trình");
+    handleAddXP(rewardXP, "Hoàn thành bài tập Lộ trình", competency);
   };
 
-  const handleSendQuest = (id: string, rewardXP: number) => {
+  const handleSendQuest = (id: string, rewardXP: number, competency: CompetencyKey) => {
     setQuests(quests.map(q => q.id === id ? { ...q, status: 'COMPLETED' } : q));
-    handleAddXP(rewardXP, "Hoàn thành Nhiệm vụ");
+    handleAddXP(rewardXP, "Hoàn thành Nhiệm vụ", competency);
   };
 
   const handleAddQuest = (e: React.FormEvent) => {
@@ -148,6 +202,7 @@ export default function ClassDashboard() {
       id: `Q_${Date.now()}`,
       title: newQuestTitle,
       xp: Number(newQuestXP),
+      competency: newQuestCompetency,
       status: 'AVAILABLE'
     };
     setQuests([newQ, ...quests]);
@@ -228,6 +283,41 @@ export default function ClassDashboard() {
                   style={{ width: `${Math.min((xp / userRankInfo.nextXP) * 100, 100)}%` }}
                 ></div>
               </div>
+            </div>
+          </div>
+
+          {/* Hồ sơ Khung năng lực (CT GDPT 2018 & Khung năng lực số) */}
+          <div className="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
+              <h2 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                Chỉ số phát triển khung năng lực
+              </h2>
+              <span className="text-[11px] text-slate-400">
+                Chuẩn hóa theo CT GDPT 2018 & Khung năng lực số THPT
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {(Object.keys(COMPETENCY_META) as CompetencyKey[]).map((key) => {
+                const meta = COMPETENCY_META[key];
+                const score = competencyScores[key];
+                return (
+                  <div key={key} className="p-3 bg-slate-50 rounded border border-slate-200">
+                    <div className="flex justify-between items-start gap-2 mb-1.5">
+                      <div>
+                        <p className="text-xs font-bold text-slate-800">{meta.label}</p>
+                        <span className="text-[10px] text-slate-500">{meta.standard}</span>
+                      </div>
+                      <span className="text-xs font-bold text-[#0066FF]">{score}%</span>
+                    </div>
+                    <div className="w-full bg-slate-200/70 rounded-full h-1.5 overflow-hidden">
+                      <div
+                        className={`${meta.color} h-full transition-all duration-300`}
+                        style={{ width: `${score}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 
@@ -330,9 +420,12 @@ export default function ClassDashboard() {
               {filteredRoadmap.map((item) => (
                 <div key={item.id} className="p-3 bg-slate-50 rounded border border-slate-200 flex items-center justify-between">
                   <div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <span className="text-[10px] font-bold text-[#0066FF] bg-blue-100 px-1.5 py-0.5 rounded">
                         {item.subject}
+                      </span>
+                      <span className="text-[10px] font-medium text-slate-600 bg-white border border-slate-200 px-1.5 py-0.5 rounded">
+                        {COMPETENCY_META[item.competency].label}
                       </span>
                       <h4 className="font-semibold text-xs text-slate-900">{item.title}</h4>
                     </div>
@@ -347,7 +440,7 @@ export default function ClassDashboard() {
                       </span>
                     ) : (
                       <button 
-                        onClick={() => handleCompleteRoadmap(item.id, item.xp)}
+                        onClick={() => handleCompleteRoadmap(item.id, item.xp, item.competency)}
                         className="text-xs bg-[#0066FF] hover:bg-blue-700 text-white px-3 py-1 rounded font-medium"
                       >
                         Nộp bài
@@ -404,43 +497,63 @@ export default function ClassDashboard() {
               Nhiệm vụ rèn luyện
             </h2>
 
-            <form onSubmit={handleAddQuest} className="mb-3 flex gap-2">
-              <input 
-                type="text" 
-                placeholder="Thêm nhiệm vụ mới..."
-                value={newQuestTitle}
-                onChange={(e) => setNewQuestTitle(e.target.value)}
-                className="bg-slate-50 border border-slate-200 text-xs text-slate-800 rounded px-2.5 py-1.5 flex-1 focus:outline-none focus:border-[#0066FF]"
-              />
-              <select 
-                value={newQuestXP}
-                onChange={(e) => setNewQuestXP(Number(e.target.value))}
-                className="bg-slate-50 border border-slate-200 text-xs text-slate-700 rounded px-1 py-1.5"
-              >
-                <option value={30}>30 XP</option>
-                <option value={50}>50 XP</option>
-              </select>
-              <button 
-                type="submit"
-                className="bg-[#0066FF] hover:bg-blue-700 text-white text-xs px-2.5 py-1.5 rounded font-medium"
-              >
-                Thêm
-              </button>
+            <form onSubmit={handleAddQuest} className="mb-3 space-y-2">
+              <div className="flex gap-2">
+                <input 
+                  type="text" 
+                  placeholder="Thêm nhiệm vụ mới..."
+                  value={newQuestTitle}
+                  onChange={(e) => setNewQuestTitle(e.target.value)}
+                  className="bg-slate-50 border border-slate-200 text-xs text-slate-800 rounded px-2.5 py-1.5 flex-1 focus:outline-none focus:border-[#0066FF]"
+                />
+                <select 
+                  value={newQuestXP}
+                  onChange={(e) => setNewQuestXP(Number(e.target.value))}
+                  className="bg-slate-50 border border-slate-200 text-xs text-slate-700 rounded px-1.5 py-1.5"
+                >
+                  <option value={30}>30 XP</option>
+                  <option value={50}>50 XP</option>
+                </select>
+              </div>
+              <div className="flex gap-2">
+                <select
+                  value={newQuestCompetency}
+                  onChange={(e) => setNewQuestCompetency(e.target.value as CompetencyKey)}
+                  className="bg-slate-50 border border-slate-200 text-[11px] text-slate-700 rounded px-2 py-1.5 flex-1"
+                >
+                  {(Object.keys(COMPETENCY_META) as CompetencyKey[]).map((key) => (
+                    <option key={key} value={key}>
+                      Năng lực: {COMPETENCY_META[key].label}
+                    </option>
+                  ))}
+                </select>
+                <button 
+                  type="submit"
+                  className="bg-[#0066FF] hover:bg-blue-700 text-white text-xs px-3 py-1.5 rounded font-medium shrink-0"
+                >
+                  Thêm
+                </button>
+              </div>
             </form>
 
             <div className="space-y-1.5 max-h-72 overflow-y-auto">
               {quests.map((quest) => (
-                <div key={quest.id} className="p-2 bg-slate-50 rounded border border-slate-200 flex justify-between items-center text-xs">
+                <div key={quest.id} className="p-2 bg-slate-50 rounded border border-slate-200 flex justify-between items-center text-xs gap-2">
                   <div>
-                    <p className="text-slate-800">{quest.title}</p>
-                    <span className="text-[10px] text-[#0066FF] font-semibold">+{quest.xp} XP</span>
+                    <p className="text-slate-800 font-medium">{quest.title}</p>
+                    <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+                      <span className="text-[10px] text-[#0066FF] font-semibold">+{quest.xp} XP</span>
+                      <span className="text-[10px] text-slate-500 bg-white border border-slate-200 px-1.5 py-0.2 rounded">
+                        {COMPETENCY_META[quest.competency].label}
+                      </span>
+                    </div>
                   </div>
                   {quest.status === 'COMPLETED' ? (
-                    <span className="text-emerald-600 text-[11px] font-medium">Hoàn thành</span>
+                    <span className="text-emerald-600 text-[11px] font-medium shrink-0">Hoàn thành</span>
                   ) : (
                     <button 
-                      onClick={() => handleSendQuest(quest.id, quest.xp)}
-                      className="bg-[#0066FF] hover:bg-blue-700 text-white text-[11px] px-2 py-0.5 rounded font-medium"
+                      onClick={() => handleSendQuest(quest.id, quest.xp, quest.competency)}
+                      className="bg-[#0066FF] hover:bg-blue-700 text-white text-[11px] px-2 py-0.5 rounded font-medium shrink-0"
                     >
                       Nhận XP
                     </button>
@@ -459,7 +572,7 @@ export default function ClassDashboard() {
         <AITutorModal
           subject={activeTutorSubject}
           onClose={() => setActiveTutorSubject(null)}
-          onAddXP={handleAddXP}
+          onAddXP={(xpVal, reason) => handleAddXP(xpVal, reason, 'DIGITAL_SOLVE')}
         />
       )}
     </div>
@@ -482,7 +595,7 @@ function AITutorModal({
   const [messages, setMessages] = useState<Array<{ sender: 'user' | 'ai'; text: string }>>([
     { 
       sender: 'ai', 
-      text: `Chào Đại Minh! Mình là SEABOT - Trợ Lý Học Tập Thông Minh . Mình sẽ hỗ trợ gợi mở tư duy và hướng dẫn từng bước chứ không giải hộ bài. Bạn đang gặp vướng mắc ở bài toán nào?` 
+      text: `Chào Đại Minh! Mình là SEABOT - Trợ Lý Học Tập Thông Minh. Mình sẽ hỗ trợ gợi mở tư duy (năng lực giải quyết vấn đề & tự học) và hướng dẫn từng bước chứ không giải hộ bài. Bạn đang gặp vướng mắc ở bài toán nào?` 
     }
   ]);
   const [loading, setLoading] = useState(false);
@@ -491,7 +604,7 @@ function AITutorModal({
   const handleGenerateSimilarProblem = (difficulty: 'Dễ' | 'Trung bình' | 'Nâng cao') => {
     const earnedXP = difficulty === 'Dễ' ? 20 : difficulty === 'Trung bình' ? 30 : 50;
     
-    // Cộng XP trực tiếp vào Dashboard
+    // Cộng XP trực tiếp vào Dashboard & tăng chỉ số Giải quyết vấn đề số
     onAddXP(earnedXP, `Tự hoàn thành bài tập ${subject} (${difficulty})`);
 
     const promptText = `Em muốn làm thêm một bài tập tương tự ở mức độ [${difficulty}].`;
@@ -520,9 +633,8 @@ function AITutorModal({
           aiResponse = `[Bài tập tương tự - Mức độ Trung bình (+30 XP)]\n\nCho mảng số nguyên A gồm N phần tử. Hãy đếm số lượng phần tử xuất hiện đúng 1 lần.\n\n👉 Bạn sẽ dùng mảng đếm hay cấu trúc std::map để giải bài này?`;
         }
       } else {
-        // Giả lập phản hồi gợi mở
         aiResponse = `Chính xác! Bạn đã tìm ra hướng giải rất đúng. Bạn có muốn thử sức ngay với một bài tập tương tự để củng cố kiến thức không?`;
-        setIsFinished(true); // Hiển thị nút chọn độ khó
+        setIsFinished(true);
       }
 
       setMessages(prev => [...prev, { sender: 'ai', text: aiResponse }]);
@@ -537,7 +649,7 @@ function AITutorModal({
         {/* Header Modal */}
         <div className="bg-white border-b border-slate-200 p-4 flex justify-between items-center">
           <div>
-            <h3 className="text-sm font-bold text-slate-900">SEABOT - Trợ Lý Học Tập Thông Minh </h3>
+            <h3 className="text-sm font-bold text-slate-900">SEABOT - Trợ Lý Học Tập Thông Minh</h3>
             <p className="text-[11px] text-slate-500">Phương pháp Socratic: Hướng dẫn & Gợi mở tư duy</p>
           </div>
           <button onClick={onClose} className="text-slate-400 hover:text-slate-700 text-sm font-bold px-2 py-1">
