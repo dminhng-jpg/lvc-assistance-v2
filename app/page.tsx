@@ -53,37 +53,61 @@ const classMockData = {
     DIGITAL_SOLVE: 90
   } as Record<CompetencyKey, number>,
   grades: [
-    { 
-      subject: "Tin Học", average: 9.7, status: "Xuất sắc", weakness: null, 
+    {
+      subject: "Tin Học",
+      average: 9.7,
+      status: "Xuất sắc",
+      weakness: null,
       note: "Thế mạnh cốt lõi, giữ vững vị trí Top 1 lớp.",
-      lectureUrl: "https://youtube.com", lectureTitle: "Đề C++ Chuyên sâu" 
+      lectureUrl: "https://youtube.com",
+      lectureTitle: "Đề C++ Chuyên sâu"
     },
-    { 
-      subject: "Toán Học", average: 8.6, status: "Tốt", weakness: null, 
+    {
+      subject: "Toán Học",
+      average: 8.6,
+      status: "Tốt",
+      weakness: null,
       note: "Duy trì phong độ, luyện thêm bài tập nâng cao.",
-      lectureUrl: "https://youtube.com", lectureTitle: "Bài tập nâng cao bổ sung" 
+      lectureUrl: "https://youtube.com",
+      lectureTitle: "Bài tập nâng cao bổ sung"
     },
-    { 
-      subject: "Vật Lý", average: 6.7, status: "Cần cải thiện", weakness: "⚠️ Yếu Lực Từ", 
+    {
+      subject: "Vật Lý",
+      average: 6.7,
+      status: "Cần cải thiện",
+      weakness: "⚠️ Yếu Lực Từ",
       note: "Cần đạt ≥ 8.5 bài thi Cuối kỳ.",
-      lectureUrl: "https://www.youtube.com/watch?v=zSUdYrDT_nc&list=PLhM0cQTOB54o-gU95ClP2VbSv28ejR2Jc", lectureTitle: "Tài liệu ôn tập tổng quát" 
+      lectureUrl: "https://www.youtube.com/watch?v=zSUdYrDT_nc&list=PLhM0cQTOB54o-gU95ClP2VbSv28ejR2Jc",
+      lectureTitle: "Tài liệu ôn tập tổng quát"
     },
-    { 
-      subject: "Hóa Học", average: 7.7, status: "Cảnh báo", weakness: "⚠️ Yếu Lý thuyết Lipid", 
+    {
+      subject: "Hóa Học",
+      average: 7.7,
+      status: "Cảnh báo",
+      weakness: "⚠️ Yếu Lý thuyết Lipid",
       note: "Cần đạt ≥ 8.5 bài thi Cuối kỳ.",
-      lectureUrl: "https://www.youtube.com/watch?v=8nfiPbueiPI&list=PLGcSL45Mzf_LtPWLcEZ484ncw3Z_nV2W9", lectureTitle: "Tài liệu ôn tập tổng quát" 
+      lectureUrl: "https://www.youtube.com/watch?v=8nfiPbueiPI&list=PLGcSL45Mzf_LtPWLcEZ484ncw3Z_nV2W9",
+      lectureTitle: "Tài liệu ôn tập tổng quát"
     }
   ],
   roadmap: [
-    { 
-      id: 1, subject: "Vật Lý", title: "Ôn tập kiến thức Lực Từ", 
-      desc: "Luyện 2 đề trắc nghiệm Từ Trường và Lực Từ.", xp: 300, 
-      competency: 'SELF_EVAL' as CompetencyKey, isCompleted: false 
+    {
+      id: 1,
+      subject: "Vật Lý",
+      title: "Ôn tập kiến thức Lực Từ",
+      desc: "Luyện 2 đề trắc nghiệm Từ Trường và Lực Từ.",
+      xp: 300,
+      competency: 'SELF_EVAL' as CompetencyKey,
+      isCompleted: false
     },
-    { 
-      id: 2, subject: "Hóa Học", title: "Củng cố Lý thuyết Lipid", 
-      desc: "Tóm tắt sơ đồ tư duy tổng quát kiến thức.", xp: 300, 
-      competency: 'DIGITAL_INFO' as CompetencyKey, isCompleted: false 
+    {
+      id: 2,
+      subject: "Hóa Học",
+      title: "Củng cố Lý thuyết Lipid",
+      desc: "Tóm tắt sơ đồ tư duy tổng quát kiến thức.",
+      xp: 300,
+      competency: 'DIGITAL_INFO' as CompetencyKey,
+      isCompleted: false
     }
   ],
   classLeaderboard: [
@@ -124,18 +148,18 @@ export default function ClassDashboard() {
 
   const updatedLeaderboard = [
     ...classMockData.classLeaderboard,
-    { 
-      name: classMockData.userProfile.fullName, 
-      xp: xp, 
-      tier: userRankInfo.tier, 
-      isUser: true 
+    {
+      name: classMockData.userProfile.fullName,
+      xp: xp,
+      tier: userRankInfo.tier,
+      isUser: true
     }
   ]
-  .sort((a, b) => b.xp - a.xp)
-  .map((student, index) => ({
-    ...student,
-    rank: index + 1
-  }));
+    .sort((a, b) => b.xp - a.xp)
+    .map((student, index) => ({
+      ...student,
+      rank: index + 1
+    }));
 
   const currentUserRank = updatedLeaderboard.find(s => s.isUser)?.rank || 1;
 
@@ -209,8 +233,8 @@ export default function ClassDashboard() {
     setNewQuestTitle('');
   };
 
-  const filteredGrades = selectedSubject === 'Tất cả' 
-    ? classMockData.grades 
+  const filteredGrades = selectedSubject === 'Tất cả'
+    ? classMockData.grades
     : classMockData.grades.filter(g => g.subject === selectedSubject);
 
   const filteredRoadmap = selectedSubject === 'Tất cả'
@@ -219,7 +243,7 @@ export default function ClassDashboard() {
 
   return (
     <div className="bg-[#F4F6F8] text-slate-800 min-h-screen font-sans pb-12">
-      
+
       {/* Thông báo */}
       {showNotification && (
         <div className="fixed top-5 right-5 z-50 bg-[#0066FF] text-white px-4 py-3 rounded-lg shadow-md font-medium text-sm">
@@ -249,10 +273,10 @@ export default function ClassDashboard() {
 
       {/* Nội dung chính */}
       <main className="max-w-7xl mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
-        
+
         {/* Cột trái */}
         <div className="lg:col-span-2 space-y-6">
-          
+
           {/* Thông tin học sinh */}
           <div className="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
             <div className="flex justify-between items-start">
@@ -278,8 +302,8 @@ export default function ClassDashboard() {
                 <span className="font-bold text-[#0066FF]">{xp} / {userRankInfo.nextXP} XP</span>
               </div>
               <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden border border-slate-200">
-                <div 
-                  className="bg-[#0066FF] h-full transition-all duration-300" 
+                <div
+                  className="bg-[#0066FF] h-full transition-all duration-300"
                   style={{ width: `${Math.min((xp / userRankInfo.nextXP) * 100, 100)}%` }}
                 ></div>
               </div>
@@ -328,11 +352,11 @@ export default function ClassDashboard() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {classMockData.badges.map((b) => (
-                <div 
-                  key={b.id} 
+                <div
+                  key={b.id}
                   className={`p-3 rounded border text-xs ${
                     b.unlocked || xp >= 3000
-                      ? 'bg-blue-50/50 border-blue-200 text-slate-800' 
+                      ? 'bg-blue-50/50 border-blue-200 text-slate-800'
                       : 'bg-slate-50 border-slate-200 text-slate-400 opacity-60'
                   }`}
                 >
@@ -343,11 +367,11 @@ export default function ClassDashboard() {
             </div>
           </div>
 
-          {/* Quản lý Điểm số & Nút Hỏi Gia sư AI */}
+          {/* Quản lý Điểm số, Tài liệu Bài giảng & Gia sư AI */}
           <div className="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <h2 className="text-sm font-bold text-slate-900">
-                Điểm số & Gia sư AI theo môn
+                Điểm số, Bài giảng & Gia sư AI theo môn
               </h2>
 
               {/* Lọc môn */}
@@ -357,8 +381,8 @@ export default function ClassDashboard() {
                     key={sub}
                     onClick={() => setSelectedSubject(sub)}
                     className={`text-xs px-2.5 py-1 rounded border transition-all shrink-0 ${
-                      selectedSubject === sub 
-                        ? 'bg-[#0066FF] border-[#0066FF] text-white font-medium' 
+                      selectedSubject === sub
+                        ? 'bg-[#0066FF] border-[#0066FF] text-white font-medium'
                         : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                     }`}
                   >
@@ -374,35 +398,41 @@ export default function ClassDashboard() {
                   <tr>
                     <th className="p-2.5">Môn học</th>
                     <th className="p-2.5">ĐTB</th>
-                    <th className="p-2.5">Đánh giá & Hỗ trợ AI</th>
+                    <th className="p-2.5">Nhận xét & Bài giảng</th>
+                    <th className="p-2.5 text-right">Gia sư AI</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {filteredGrades.map((item, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50">
+                    <tr key={idx} className="hover:bg-slate-50 align-top">
                       <td className="p-2.5 font-semibold text-slate-900">{item.subject}</td>
                       <td className="p-2.5 font-bold text-[#0066FF]">{item.average}</td>
-                      <td className="p-2.5 space-y-1">
-                        {item.weakness && <span className="text-amber-600 font-semibold block">{item.weakness}</span>}
+                      <td className="p-2.5 space-y-1.5">
+                        {item.weakness && (
+                          <span className="text-amber-600 font-semibold block">{item.weakness}</span>
+                        )}
                         <p className="text-slate-600">{item.note}</p>
-                        <div className="flex items-center gap-2 mt-1">
-                          {item.lectureUrl && (
+                        {item.lectureUrl && (
+                          <div className="pt-0.5">
                             <a
                               href={item.lectureUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-[11px] text-slate-500 hover:underline"
+                              className="inline-flex items-center gap-1 text-[11px] text-slate-600 hover:text-[#0066FF] underline underline-offset-2"
                             >
-                              Bài giảng →
+                              <span>Bài giảng: {item.lectureTitle}</span>
+                              <span>→</span>
                             </a>
-                          )}
-                          <button
-                            onClick={() => setActiveTutorSubject(item.subject)}
-                            className="text-[11px] bg-blue-50 text-[#0066FF] hover:bg-blue-100 border border-blue-200 px-2 py-0.5 rounded font-medium transition"
-                          >
-                            Hỏi Gia sư SEABOT về {item.subject} 
-                          </button>
-                        </div>
+                          </div>
+                        )}
+                      </td>
+                      <td className="p-2.5 text-right">
+                        <button
+                          onClick={() => setActiveTutorSubject(item.subject)}
+                          className="text-[11px] bg-blue-50 text-[#0066FF] hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded font-medium transition whitespace-nowrap"
+                        >
+                          Hỏi SEABOT
+                        </button>
                       </td>
                     </tr>
                   ))}
@@ -439,7 +469,7 @@ export default function ClassDashboard() {
                         Đã nộp
                       </span>
                     ) : (
-                      <button 
+                      <button
                         onClick={() => handleCompleteRoadmap(item.id, item.xp, item.competency)}
                         className="text-xs bg-[#0066FF] hover:bg-blue-700 text-white px-3 py-1 rounded font-medium"
                       >
@@ -456,7 +486,7 @@ export default function ClassDashboard() {
 
         {/* Cột phải */}
         <div className="space-y-6">
-          
+
           {/* Bảng xếp hạng */}
           <div className="bg-white border border-slate-200 rounded-lg p-5 shadow-sm">
             <h2 className="text-sm font-bold text-slate-900 mb-3">
@@ -464,11 +494,11 @@ export default function ClassDashboard() {
             </h2>
             <div className="space-y-1.5">
               {updatedLeaderboard.map((student) => (
-                <div 
-                  key={student.name} 
+                <div
+                  key={student.name}
                   className={`flex items-center justify-between p-2 rounded text-xs ${
-                    student.isUser 
-                      ? "bg-blue-50 border border-blue-200 font-medium" 
+                    student.isUser
+                      ? "bg-blue-50 border border-blue-200 font-medium"
                       : "bg-slate-50 border border-slate-100"
                   }`}
                 >
@@ -499,14 +529,14 @@ export default function ClassDashboard() {
 
             <form onSubmit={handleAddQuest} className="mb-3 space-y-2">
               <div className="flex gap-2">
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   placeholder="Thêm nhiệm vụ mới..."
                   value={newQuestTitle}
                   onChange={(e) => setNewQuestTitle(e.target.value)}
                   className="bg-slate-50 border border-slate-200 text-xs text-slate-800 rounded px-2.5 py-1.5 flex-1 focus:outline-none focus:border-[#0066FF]"
                 />
-                <select 
+                <select
                   value={newQuestXP}
                   onChange={(e) => setNewQuestXP(Number(e.target.value))}
                   className="bg-slate-50 border border-slate-200 text-xs text-slate-700 rounded px-1.5 py-1.5"
@@ -527,7 +557,7 @@ export default function ClassDashboard() {
                     </option>
                   ))}
                 </select>
-                <button 
+                <button
                   type="submit"
                   className="bg-[#0066FF] hover:bg-blue-700 text-white text-xs px-3 py-1.5 rounded font-medium shrink-0"
                 >
@@ -551,7 +581,7 @@ export default function ClassDashboard() {
                   {quest.status === 'COMPLETED' ? (
                     <span className="text-emerald-600 text-[11px] font-medium shrink-0">Hoàn thành</span>
                   ) : (
-                    <button 
+                    <button
                       onClick={() => handleSendQuest(quest.id, quest.xp, quest.competency)}
                       className="bg-[#0066FF] hover:bg-blue-700 text-white text-[11px] px-2 py-0.5 rounded font-medium shrink-0"
                     >
@@ -582,36 +612,72 @@ export default function ClassDashboard() {
 // ----------------------------------------------------------------------
 // COMPONENT GIA SƯ AI SOCRATIC THÔNG MINH
 // ----------------------------------------------------------------------
-function AITutorModal({ 
-  subject, 
+function AITutorModal({
+  subject,
   onClose,
-  onAddXP 
-}: { 
-  subject: string; 
+  onAddXP
+}: {
+  subject: string;
   onClose: () => void;
   onAddXP: (xp: number, reason: string) => void;
 }) {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Array<{ sender: 'user' | 'ai'; text: string }>>([
-    { 
-      sender: 'ai', 
-      text: `Chào Đại Minh! Mình là SEABOT - Trợ Lý Học Tập Thông Minh. Mình sẽ hỗ trợ gợi mở tư duy (năng lực giải quyết vấn đề & tự học) và hướng dẫn từng bước chứ không giải hộ bài. Bạn đang gặp vướng mắc ở bài toán nào?` 
+    {
+      sender: 'ai',
+      text: `Chào Đại Minh! Mình là SEABOT - Trợ Lý Học Tập Thông Minh cho môn ${subject}. Mình sẽ hỗ trợ gợi mở tư duy và hướng dẫn từng bước chứ không giải hộ bài. Bạn đang gặp vướng mắc ở nội dung nào của ${subject}?`
     }
   ]);
   const [loading, setLoading] = useState(false);
   const [isFinished, setIsFinished] = useState(false);
 
+  const buildProblemBySubject = (subj: string, level: 'Dễ' | 'Trung bình' | 'Nâng cao', xpReward: number) => {
+    if (subj === 'Vật Lý') {
+      if (level === 'Dễ') {
+        return `[Vật Lý - Lực Từ - Mức độ Dễ (+${xpReward} XP)]\n\nMột đoạn dây dẫn thẳng dài 0,5 m đặt vuông góc với vectơ cảm ứng từ B = 0,04 T, mang dòng điện cường độ 5 A. Tính độ lớn lực từ tác dụng lên đoạn dây.\n\n👉 Công thức tính độ lớn lực từ khi dây đặt vuông góc với từ trường là gì?`;
+      }
+      if (level === 'Nâng cao') {
+        return `[Vật Lý - Lực Từ - Mức độ Nâng cao (+${xpReward} XP)]\n\nMột khung dây dẫn phẳng kín hình chữ nhật có diện tích S đặt trong từ trường đều. Phân tích cách xác định mômen ngẫu lực từ tác dụng lên khung khi mặt phẳng khung hợp với vectơ cảm ứng từ một góc α.\n\n👉 Bạn sẽ dùng quy tắc bàn tay phải hay công thức M = N·B·I·S·sin(θ) để xác định góc θ trước?`;
+      }
+      return `[Vật Lý - Lực Từ - Mức độ Trung bình (+${xpReward} XP)]\n\nHai dây dẫn thẳng dài song song cách nhau 10 cm trong chân không mang hai dòng điện cùng chiều I1 = I2 = 2 A. Xác định lực tương tác từ lên mỗi mét dây.\n\n👉 Hai dòng điện cùng chiều sẽ hút nhau hay đẩy nhau?`;
+    }
+
+    if (subj === 'Hóa Học') {
+      if (level === 'Dễ') {
+        return `[Hóa Học - Lipid - Mức độ Dễ (+${xpReward} XP)]\n\nChất béo là trieste của glixerol với loại axit nào?\n\n👉 Glixerol có mấy nhóm -OH, và khi tạo trieste thì cần bao nhiêu gốc axit béo?`;
+      }
+      if (level === 'Nâng cao') {
+        return `[Hóa Học - Lipid - Mức độ Nâng cao (+${xpReward} XP)]\n\nXà phòng hóa hoàn toàn m gam triglixerit X bằng dung dịch NaOH vừa đủ thu được glixerol và muối natri của axit béo. Trình bày hướng lập quan hệ mol giữa NaOH, triglixerit và glixerol.\n\n👉 Tỉ lệ mol phản ứng giữa chất béo (trieste) và NaOH luôn là bao nhiêu?`;
+      }
+      return `[Hóa Học - Lipid - Mức độ Trung bình (+${xpReward} XP)]\n\nNêu sự khác nhau cơ bản giữa chất béo no và chất béo không no về trạng thái vật lý ở điều kiện thường.\n\n👉 Liên kết đôi C=C trong gốc hiđrocacbon ảnh hưởng thế nào đến độ chặt của phân tử?`;
+    }
+
+    // Mặc định cho Tin Học / Toán Học hoặc các môn khác
+    if (level === 'Dễ') {
+      return `[${subj} - Mức độ Dễ (+${xpReward} XP)]\n\nCho mảng số nguyên A gồm N phần tử. Viết hàm C++ tính tổng các số chẵn trong mảng.\n\n👉 Bạn định bắt đầu khởi tạo biến tổng ban đầu bằng bao nhiêu?`;
+    }
+    if (level === 'Nâng cao') {
+      return `[${subj} - Mức độ Nâng cao (+${xpReward} XP)]\n\nCho mảng số nguyên A (N <= 10^6). Tìm độ dài dãy con liên tiếp dài nhất có tổng chia hết cho K với độ phức tạp O(N).\n\n👉 Gợi ý: Hãy thử ứng dụng mảng dồn (Prefix Sum) kết hợp với phép Modulo xem sao?`;
+    }
+    return `[${subj} - Mức độ Trung bình (+${xpReward} XP)]\n\nCho mảng số nguyên A gồm N phần tử. Hãy đếm số lượng phần tử xuất hiện đúng 1 lần.\n\n👉 Bạn sẽ dùng mảng đếm hay cấu trúc std::map để giải bài này?`;
+  };
+
   const handleGenerateSimilarProblem = (difficulty: 'Dễ' | 'Trung bình' | 'Nâng cao') => {
     const earnedXP = difficulty === 'Dễ' ? 20 : difficulty === 'Trung bình' ? 30 : 50;
-    
+
     // Cộng XP trực tiếp vào Dashboard & tăng chỉ số Giải quyết vấn đề số
     onAddXP(earnedXP, `Tự hoàn thành bài tập ${subject} (${difficulty})`);
 
-    const promptText = `Em muốn làm thêm một bài tập tương tự ở mức độ [${difficulty}].`;
-    handleSend(null, promptText, difficulty);
+    const promptText = `Em muốn làm thêm một bài tập ${subject} tương tự ở mức độ [${difficulty}].`;
+    handleSend(null, promptText, difficulty, earnedXP);
   };
 
-  const handleSend = (e: React.FormEvent | null, customText?: string, difficultyLevel?: string) => {
+  const handleSend = (
+    e: React.FormEvent | null,
+    customText?: string,
+    difficultyLevel?: 'Dễ' | 'Trung bình' | 'Nâng cao',
+    earnedXP?: number
+  ) => {
     if (e) e.preventDefault();
     const textToSend = customText || input;
     if (!textToSend.trim() || loading) return;
@@ -624,16 +690,10 @@ function AITutorModal({
     // Giả lập AI phản hồi theo phương pháp Socratic
     setTimeout(() => {
       let aiResponse = "";
-      if (difficultyLevel) {
-        if (difficultyLevel === 'Dễ') {
-          aiResponse = `[Bài tập tương tự - Mức độ Dễ (+20 XP)]\n\nCho mảng số nguyên A gồm N phần tử. Viết hàm C++ tính tổng các số chẵn trong mảng.\n\n👉 Bạn định bắt đầu khởi tạo biến tổng ban đầu bằng bao nhiêu?`;
-        } else if (difficultyLevel === 'Nâng cao') {
-          aiResponse = `[Bài tập tương tự - Mức độ Nâng cao (+50 XP)]\n\nCho mảng số nguyên A (N <= 10^6). Tìm độ dài dãy con liên tiếp dài nhất có tổng chia hết cho K với độ phức tạp O(N).\n\n👉 Gợi ý: Hãy thử ứng dụng mảng dồn (Prefix Sum) kết hợp với phép Modulo xem sao?`;
-        } else {
-          aiResponse = `[Bài tập tương tự - Mức độ Trung bình (+30 XP)]\n\nCho mảng số nguyên A gồm N phần tử. Hãy đếm số lượng phần tử xuất hiện đúng 1 lần.\n\n👉 Bạn sẽ dùng mảng đếm hay cấu trúc std::map để giải bài này?`;
-        }
+      if (difficultyLevel && earnedXP) {
+        aiResponse = buildProblemBySubject(subject, difficultyLevel, earnedXP);
       } else {
-        aiResponse = `Chính xác! Bạn đã tìm ra hướng giải rất đúng. Bạn có muốn thử sức ngay với một bài tập tương tự để củng cố kiến thức không?`;
+        aiResponse = `Hướng tư duy của bạn cho phần ${subject} rất đáng ghi nhận! Bạn có muốn thử sức ngay với một bài tập tương tự ở môn ${subject} để củng cố kiến thức không?`;
         setIsFinished(true);
       }
 
@@ -645,11 +705,11 @@ function AITutorModal({
   return (
     <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       <div className="bg-white border border-slate-200 rounded-lg shadow-lg w-full max-w-2xl h-[560px] flex flex-col overflow-hidden">
-        
+
         {/* Header Modal */}
         <div className="bg-white border-b border-slate-200 p-4 flex justify-between items-center">
           <div>
-            <h3 className="text-sm font-bold text-slate-900">SEABOT - Trợ Lý Học Tập Thông Minh</h3>
+            <h3 className="text-sm font-bold text-slate-900">SEABOT - Gia Sư {subject}</h3>
             <p className="text-[11px] text-slate-500">Phương pháp Socratic: Hướng dẫn & Gợi mở tư duy</p>
           </div>
           <button onClick={onClose} className="text-slate-400 hover:text-slate-700 text-sm font-bold px-2 py-1">
@@ -673,7 +733,7 @@ function AITutorModal({
           {loading && (
             <div className="flex justify-start">
               <div className="bg-white border border-slate-200 text-slate-500 p-2.5 rounded-lg text-xs italic">
-               SEABOT đang soạn câu hỏi gợi ý...
+                SEABOT đang soạn câu hỏi gợi ý cho môn {subject}...
               </div>
             </div>
           )}
@@ -682,7 +742,7 @@ function AITutorModal({
         {/* Bộ chọn độ khó khi hoàn thành bài */}
         {isFinished && !loading && (
           <div className="px-4 py-3 bg-blue-50/80 border-t border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span className="text-xs text-slate-700 font-semibold">Chọn độ khó cho bài tập tiếp theo:</span>
+            <span className="text-xs text-slate-700 font-semibold">Chọn độ khó cho bài tập {subject} tiếp theo:</span>
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => handleGenerateSimilarProblem('Dễ')}
@@ -708,14 +768,14 @@ function AITutorModal({
 
         {/* Input nhập liệu */}
         <form onSubmit={(e) => handleSend(e)} className="p-3 bg-white border-t border-slate-200 flex gap-2">
-          <input 
-            type="text" 
-            placeholder={`Trả lời hoặc hỏi SEABOT`}
+          <input
+            type="text"
+            placeholder={`Trả lời hoặc hỏi SEABOT về ${subject}...`}
             value={input}
             onChange={(e) => setInput(e.target.value)}
             className="flex-1 bg-slate-50 border border-slate-200 text-xs text-slate-800 rounded px-3 py-2 focus:outline-none focus:border-[#0066FF]"
           />
-          <button 
+          <button
             type="submit"
             disabled={loading}
             className="bg-[#0066FF] hover:bg-blue-700 text-white text-xs px-4 py-2 rounded font-medium disabled:opacity-50"
