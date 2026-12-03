@@ -111,10 +111,10 @@ const classMockData = {
     }
   ],
   classLeaderboard: [
-    { name: "Minh Vũ Bá Khi Nhất LVC", xp: 2570, tier: "Kim Cương I", isUser: false },
-    { name: "Nguyễn Hải Đăng Buồn Ngủ", xp: 2100, tier: "Kim Cương I", isUser: false },
-    { name: "Trần Nguyễn Hải Đan", xp: 1850, tier: "Bạch Kim III", isUser: false },
-    { name: "Trần Gia Hân", xp: 1600, tier: "Vàng I", isUser: false }
+    { name: "Phạm Minh Vũ", xp: 2570, tier: "Kim Cương I", isUser: false },
+    { name: "Nguyễn Hải Đăng", xp: 2100, tier: "Kim Cương I", isUser: false },
+    { name: "Trần Nguyễn Hải Đăng", xp: 1850, tier: "Bạch Kim III", isUser: false },
+    { name: "Trần Gia Huy", xp: 1600, tier: "Vàng I", isUser: false }
   ],
   quests: [
     { id: 'Q1', title: "Nộp bài tập C++ đúng hạn", xp: 30, competency: 'DIGITAL_SOLVE' as CompetencyKey, status: 'COMPLETED' },
@@ -251,7 +251,7 @@ export default function ClassDashboard() {
         </div>
       )}
 
-      {/* Header tối giản Azota */}
+    
       <header className="bg-white border-b border-slate-200 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-14 flex justify-between items-center">
           <div className="flex items-center space-x-3">
