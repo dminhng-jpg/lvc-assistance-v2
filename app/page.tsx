@@ -652,14 +652,16 @@ function AITutorModal({
       return `[Hóa Học - Lipid - Mức độ Trung bình (+${xpReward} XP)]\n\nNêu sự khác nhau cơ bản giữa chất béo no và chất béo không no về trạng thái vật lý ở điều kiện thường.\n\n👉 Liên kết đôi C=C trong gốc hiđrocacbon ảnh hưởng thế nào đến độ chặt của phân tử?`;
     }
 
-    // Mặc định cho Tin Học / Toán Học hoặc các môn khác
-    if (level === 'Dễ') {
-      return `[${subj} - Mức độ Dễ (+${xpReward} XP)]\n\nCho mảng số nguyên A gồm N phần tử. Viết hàm C++ tính tổng các số chẵn trong mảng.\n\n👉 Bạn định bắt đầu khởi tạo biến tổng ban đầu bằng bao nhiêu?`;
+    if (subj === 'Tin Học')
+    {
+      if (level === 'Dễ') {
+        return `[${subj} - Mức độ Dễ (+${xpReward} XP)]\n\nCho mảng số nguyên A gồm N phần tử. Viết hàm C++ tính tổng các số chẵn trong mảng.\n\n👉 Bạn định bắt đầu khởi tạo biến tổng ban đầu bằng bao nhiêu?`;
+      }
+      if (level === 'Nâng cao') {
+        return `[${subj} - Mức độ Nâng cao (+${xpReward} XP)]\n\nCho mảng số nguyên A (N <= 10^6). Tìm độ dài dãy con liên tiếp dài nhất có tổng chia hết cho K với độ phức tạp O(N).\n\n👉 Gợi ý: Hãy thử ứng dụng mảng dồn (Prefix Sum) kết hợp với phép Modulo xem sao?`;
+      }
+      return `[${subj} - Mức độ Trung bình (+${xpReward} XP)]\n\nCho mảng số nguyên A gồm N phần tử. Hãy đếm số lượng phần tử xuất hiện đúng 1 lần.\n\n👉 Bạn sẽ dùng mảng đếm hay cấu trúc std::map để giải bài này?`;
     }
-    if (level === 'Nâng cao') {
-      return `[${subj} - Mức độ Nâng cao (+${xpReward} XP)]\n\nCho mảng số nguyên A (N <= 10^6). Tìm độ dài dãy con liên tiếp dài nhất có tổng chia hết cho K với độ phức tạp O(N).\n\n👉 Gợi ý: Hãy thử ứng dụng mảng dồn (Prefix Sum) kết hợp với phép Modulo xem sao?`;
-    }
-    return `[${subj} - Mức độ Trung bình (+${xpReward} XP)]\n\nCho mảng số nguyên A gồm N phần tử. Hãy đếm số lượng phần tử xuất hiện đúng 1 lần.\n\n👉 Bạn sẽ dùng mảng đếm hay cấu trúc std::map để giải bài này?`;
   };
 
   const handleGenerateSimilarProblem = (difficulty: 'Dễ' | 'Trung bình' | 'Nâng cao') => {
