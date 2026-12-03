@@ -59,7 +59,7 @@ const classMockData = {
       status: "Xuất sắc",
       weakness: null,
       note: "Thế mạnh cốt lõi, giữ vững vị trí Top 1 lớp.",
-      lectureUrl: "https://youtube.com",
+      lectureUrl: "https://www.youtube.com/watch?v=0FOzDb2jB1E&list=PLaBbnXKWvjLQY_JvSEdVaOfaZGuP_WKz9",
       lectureTitle: "Đề C++ Chuyên sâu"
     },
     {
@@ -68,7 +68,7 @@ const classMockData = {
       status: "Tốt",
       weakness: null,
       note: "Duy trì phong độ, luyện thêm bài tập nâng cao.",
-      lectureUrl: "https://youtube.com",
+      lectureUrl: "https://www.youtube.com/watch?v=_mHa1j5xvws&list=PLXmeri-X8nVx0PHXb53cfAIS9eH60GkdK",
       lectureTitle: "Bài tập nâng cao bổ sung"
     },
     {
